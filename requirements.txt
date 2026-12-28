@@ -1,0 +1,20 @@
+# Cài PyTorch trước (ví dụ CUDA 12.4):
+#   pip install torch==2.5.1+cu124 torchaudio==2.5.1+cu124 --index-url https://download.pytorch.org/whl/cu124
+# Sau đó cài f5-tts từ https://github.com/nguyenthienhy/F5-TTS-Vietnamese:
+#   git clone https://github.com/nguyenthienhy/F5-TTS-Vietnamese.git _f5_src
+#   pip install -e _f5_src
+# Cuối cùng cài file này để ghim các phiên bản tương thích:
+
+gradio>=4.0,<7
+huggingface_hub>=0.25
+numpy<=1.26.4
+pydub>=0.25.1
+soundfile>=0.12.1
+transformers>=4.40,<5
+vocos>=0.1.0
+jieba>=0.42.1
+pypinyin>=0.50
+accelerate>=0.33.0
+torchdiffeq>=0.2.3
+x_transformers>=1.31.14
+ema_pytorch>=0.5.2

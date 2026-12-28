@@ -1,0 +1,38 @@
+==============================================================
+  HƯỚNG DẪN SỬ DỤNG F5-TTS TIẾNG VIỆT (BẢN PORTABLE OFFLINE)
+==============================================================
+
+1. CÁCH CÀI ĐẶT TRÊN MÁY MỚI
+   - Copy nguyên thư mục "F5-TTS-Tieng-Viet-Portable" từ USB vào ổ đĩa
+     máy tính (ví dụ D:\F5-TTS-Tieng-Viet-Portable hoặc C:\...).
+   - Khuyên copy ra ổ cứng máy tính trước khi chạy để mở nhanh hơn
+     chạy trực tiếp trên USB.
+   - KHÔNG cần cài Python, KHÔNG cần cài FFmpeg, KHÔNG cần mạng!
+
+2. CÁCH CHẠY
+   - Bấm đúp file: Chay-App.bat
+   - Chờ 10-20 giây để nạp model. Trình duyệt sẽ tự động mở địa chỉ:
+     http://127.0.0.1:7860 (nếu cổng 7860 bận sẽ tự chuyển sang cổng trống khác).
+   - Giữ cửa sổ đen (CMD) mở trong suốt quá trình sử dụng.
+
+3. CÁCH TẠO GIỌNG AI CHUẨN NHẤT
+   - Bước 1 (Giọng mẫu): Tải lên file .wav/.mp3 hoặc bấm biểu tượng micro
+     thu âm 1 đoạn ngắn 5-10 giây (nói rõ, phòng yên tĩnh, không nhạc nền).
+   - Bước 2 (Nội dung mẫu): Gõ CHÍNH XÁC từng chữ của đoạn giọng mẫu ở Bước 1.
+     (Không bỏ trống ô này để AI đọc đúng dấu tiếng Việt.)
+   - Bước 3 (Kịch bản): Dán văn bản tiếng Việt cần đọc. Nên viết số thành chữ
+     (ví dụ: "tháng chín" thay vì "tháng 9").
+   - Bấm "Tạo giọng nói". File .wav tạo ra sẽ nghe trực tiếp trên web và
+     tự động lưu trong thư mục "outputs" ngay cạnh file Chay-App.bat.
+
+4. CẤU HÌNH KHUYÊN DÙNG
+   - Windows 10 / 11 (64-bit).
+   - Có card rời NVIDIA (VRAM >= 4-6GB): tạo giọng cực nhanh (3-5 giây/câu).
+   - Không có card rời NVIDIA: vẫn chạy được bằng CPU, nhưng sẽ chậm hơn
+     (khoảng 30-60 giây/câu).
+
+5. LƯU Ý BẢN QUYỀN & SỬ DỤNG
+   - Model tiếng Việt ViVoice sử dụng giấy phép CC-BY-NC-SA-4.0
+     (dùng cho mục đích cá nhân / nghiên cứu, phi thương mại).
+   - Không nhân bản giọng nói người khác khi chưa có sự đồng ý hợp pháp.
+   - Xem hướng dẫn cài đặt đầy đủ, tải lại model và xử lý sự cố tại README.md.

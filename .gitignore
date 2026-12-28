@@ -1,0 +1,40 @@
+# Môi trường Python & thư viện nặng (không đẩy lên GitHub)
+python/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# FFmpeg nhị phân (> 100 MB/file)
+bin/
+*.exe
+*.dll
+
+# Model AI nặng (~1.35 GB/file) & cache cục bộ
+models/
+ckpts/
+cache/
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.ckpt
+
+# Kết quả đầu ra & dữ liệu giọng mẫu cá nhân
+outputs/
+*.wav
+*.mp3
+*.m4a
+*.ogg
+*.flac
+*.webm
+
+# File tạm & IDE
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+_f5_src/
