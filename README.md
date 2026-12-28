@@ -38,6 +38,7 @@ thu âm và lồng tiếng/
 ├── assets/app_icon.ico        # Icon ứng dụng Desktop (đa độ phân giải 16–256px)
 ├── launcher_src/Launcher.cs   # Mã nguồn C# tạo launcher "Thu âm và lồng tiếng AI.exe" (~25 KB)
 ├── build_launcher.bat         # Biên dịch "Thu âm và lồng tiếng AI.exe" bằng csc.exe trên Windows
+├── Cai-Dat-Tu-Dong.bat        # Cài đặt 1 chạm cho máy mới (tạo .venv, cài thư viện, tải model, build .exe)
 ├── Chay-App-Desktop.bat       # Mở app Desktop ẩn cửa sổ đen CMD (pythonw.exe)
 ├── Chay-App.bat               # Mở giao diện web Gradio tại 127.0.0.1:7860
 ├── download_models.py         # Script tự tải model tiếng Việt & Vocos từ Hugging Face
@@ -73,14 +74,24 @@ thu âm và lồng tiếng/
 
 ## Hướng dẫn cài đặt
 
-### Cách 1: Chạy bản Portable Offline (nếu bạn có đầy đủ gói Portable)
+### Cách 1: Cài đặt tự động 1 chạm cho người mới tải từ GitHub (Khuyên dùng)
+
+1. Nhấn nút xanh **Code → Download ZIP** (hoặc tải ở mục **Releases**), rồi giải nén vào ổ cứng (ví dụ `D:\thu-am-va-long-tieng`).
+2. Bấm đúp **`Cai-Dat-Tu-Dong.bat`** — script sẽ tự động:
+   - Kiểm tra/cài Python 3.10, Git và FFmpeg (qua `winget`).
+   - Tạo môi trường ảo `.venv` và tự chọn PyTorch **CUDA 12.4** (nếu có card NVIDIA) hoặc **CPU**.
+   - Tải thư viện, mã nguồn `F5-TTS-Vietnamese`, và model tiếng Việt **ViVoice 6000h + Vocos** (~1.4 GB; có hỏi nếu muốn tải thêm bản `1000h`).
+   - Tạo file chạy **`Thu âm và lồng tiếng AI.exe`** có icon riêng ngay trong thư mục.
+3. Từ lần sau, chỉ cần bấm đúp **`Thu âm và lồng tiếng AI.exe`** (hoặc `Chay-App-Desktop.bat`) để dùng!
+
+### Cách 2: Chạy bản Portable Offline (nếu bạn đã có sẵn gói đầy đủ)
 
 1. Copy toàn bộ thư mục `thu âm và lồng tiếng` vào ổ cứng (ví dụ `D:\thu âm và lồng tiếng`). Không nên chạy trực tiếp trên USB chậm.
 2. Đảm bảo đã có `bin/ffmpeg.exe`, `bin/ffprobe.exe`, `python/`, `models/vi_voice/` và `models/vocos/`.
 3. Bấm đúp **`Thu âm và lồng tiếng AI.exe`** (launcher có icon riêng, ghim được lên Taskbar, không nháy CMD; tự biên dịch lại được bằng `build_launcher.bat`) hoặc **`Chay-App-Desktop.bat`**. Log phiên chạy ghi nối tiếp (tối đa 1 MB) tại `cache/desktop.log`.
 4. *(Tùy chọn)* Nếu muốn dùng giao diện web Gradio như cũ, bấm đúp **`Chay-App.bat`** → trình duyệt mở tại `http://127.0.0.1:7860`.
 
-### Cách 2: Cài đặt từ mã nguồn (clone từ GitHub)
+### Cách 3: Cài đặt thủ công từ mã nguồn
 
 1. **Cài Python 3.10 (64-bit)** và **Git**, sau đó clone repo này và mở terminal tại thư mục dự án.
 2. **Tạo và kích hoạt môi trường ảo:**
