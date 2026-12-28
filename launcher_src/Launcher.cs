@@ -16,13 +16,17 @@ namespace F5TTSLauncher
         private static void Main()
         {
             string appDir = AppDomain.CurrentDomain.BaseDirectory;
-            string pythonw = Path.Combine(appDir, "python", "pythonw.exe");
+            string portablePyw = Path.Combine(appDir, "python", "pythonw.exe");
+            string venvPyw = Path.Combine(appDir, ".venv", "Scripts", "pythonw.exe");
+            bool isPortable = File.Exists(portablePyw);
+            string pythonw = isPortable ? portablePyw : venvPyw;
             string script = Path.Combine(appDir, "app_desktop.py");
 
             if (!File.Exists(pythonw))
             {
                 MessageBox.Show(
-                    "Không tìm thấy python\\pythonw.exe tại:\n" + pythonw,
+                    "Không tìm thấy python\\pythonw.exe hoặc .venv\\Scripts\\pythonw.exe trong:\n" + appDir +
+                    "\n\nHãy kiểm tra gói Portable hoặc tạo môi trường ảo .venv theo hướng dẫn trong README.md.",
                     "Thu âm và lồng tiếng AI",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error
@@ -50,13 +54,16 @@ namespace F5TTSLauncher
             };
 
             string binDir = Path.Combine(appDir, "bin");
-            string pyDir = Path.Combine(appDir, "python");
+            string pyDir = Path.GetDirectoryName(pythonw) ?? "";
             string oldPath = Environment.GetEnvironmentVariable("PATH") ?? "";
             psi.EnvironmentVariables["PATH"] = binDir + ";" + pyDir + ";" + oldPath;
-            psi.EnvironmentVariables["PYTHONNOUSERSITE"] = "1";
             psi.EnvironmentVariables["PYTHONUTF8"] = "1";
-            psi.EnvironmentVariables["HF_HUB_OFFLINE"] = "1";
             psi.EnvironmentVariables["HF_HOME"] = Path.Combine(appDir, "cache");
+            if (isPortable)
+            {
+                psi.EnvironmentVariables["PYTHONNOUSERSITE"] = "1";
+                psi.EnvironmentVariables["HF_HUB_OFFLINE"] = "1";
+            }
 
             try
             {

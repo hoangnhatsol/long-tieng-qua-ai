@@ -46,7 +46,7 @@ def main() -> None:
 
     download_files(VIVOICE_REPO, vi_files, args.target / "vi_voice")
     download_files(VOCOS_REPO, ["config.yaml", "pytorch_model.bin"], args.target / "vocos")
-    print("\nXong! Bạn có thể chạy: Chay-App.bat hoặc python app_vi.py")
+    print("\nXong! Bạn có thể chạy: Thu âm và lồng tiếng AI.exe, Chay-App-Desktop.bat, hoặc python app_desktop.py (web: python app_vi.py)")
 
 
 if __name__ == "__main__":

@@ -25,15 +25,15 @@ OUTPUT_DIR = ROOT_DIR / "outputs"
 CACHE_DIR = ROOT_DIR / "cache"
 RECORDINGS_DIR = CACHE_DIR / "recordings"
 
-# Tự nhận diện cấu trúc Portable (models/) hoặc mã nguồn (ckpts/)
-if (MODELS_DIR / "vi_voice").is_dir():
-    VI_VOICE_DIR = MODELS_DIR / "vi_voice"
-    VOCOS_DIR = MODELS_DIR / "vocos"
-    PORTABLE_LAYOUT = True
-else:
+# Mặc định dùng models/ để thống nhất với download_models.py; chỉ dùng ckpts/ nếu có sẵn bố cục cũ
+if (ROOT_DIR / "ckpts" / "vi_voice").is_dir() and not (MODELS_DIR / "vi_voice").is_dir():
     VI_VOICE_DIR = ROOT_DIR / "ckpts" / "vi_voice"
     VOCOS_DIR = ROOT_DIR / "ckpts" / "vocos"
     PORTABLE_LAYOUT = False
+else:
+    VI_VOICE_DIR = MODELS_DIR / "vi_voice"
+    VOCOS_DIR = MODELS_DIR / "vocos"
+    PORTABLE_LAYOUT = (ROOT_DIR / "python").is_dir()
 
 MODEL_CFG = dict(
     dim=1024,
