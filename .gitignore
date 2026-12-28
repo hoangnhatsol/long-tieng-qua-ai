@@ -23,6 +23,7 @@ cache/
 
 # Kết quả đầu ra & dữ liệu giọng mẫu cá nhân
 outputs/
+presets/
 *.wav
 *.mp3
 *.m4a

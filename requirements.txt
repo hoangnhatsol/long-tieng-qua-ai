@@ -5,10 +5,13 @@
 #   pip install -e _f5_src
 # Cuối cùng cài file này để ghim các phiên bản tương thích:
 
-gradio>=4.0,<7
+# Ghim gradio <6 cùng transformers <5 để tránh xung đột huggingface-hub với torch 2.5.x
+gradio>=5.0,<6
 customtkinter>=5.2
 sounddevice>=0.4.6
-huggingface_hub>=0.25
+scipy>=1.10
+Pillow>=10.0
+huggingface_hub>=0.25,<1.0
 numpy<=1.26.4
 pydub>=0.25.1
 soundfile>=0.12.1

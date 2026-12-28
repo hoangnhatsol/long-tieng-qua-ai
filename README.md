@@ -12,15 +12,16 @@
 
 ## Tính năng chính
 
-- Nhân bản giọng nói từ file tải lên (`.wav`, `.mp3`, `.m4a`, ...) hoặc **thu âm trực tiếp bằng micro** trên trình duyệt.
-- Hỗ trợ chuyển đổi giữa 2 mô hình tiếng Việt:
-  - **ViVoice 6000h** (khuyên dùng — đọc mượt, tự nhiên nhất).
-  - **ViVoice 1000h** (bản gốc).
-- Tùy chỉnh **tốc độ đọc** (`0.7` – `1.4`), **độ mượt / NFE Steps** (`16` – `64`, chuẩn `32`), và **tự động cắt bớt khoảng lặng dài** (an toàn, không làm rỗng file nếu âm thanh nhỏ).
-- Tự động phát hiện **GPU NVIDIA (CUDA)** hoặc fallback về **CPU**.
-- Hoạt động **100% offline** trên bản Portable (tự động ưu tiên `bin/ffmpeg.exe` và `models/vocos`).
-- Tự động lưu file `.wav` vào thư mục `outputs/` với tên file có mili-giây (không ghi đè khi tạo liên tiếp).
-- Tự động chuyển sang cổng trống nếu cổng `7860` đang bận.
+- **Ứng dụng Desktop Windows (`F5-TTS-Desktop.exe` / `Chay-App-Desktop.bat`)** không cần trình duyệt, có icon riêng (`assets/app_icon.ico`), mở lên tức thì và nạp model ở luồng nền.
+- **Lưu & chọn nhanh Preset giọng mẫu** (tự sao chép audio vào `presets/audio/`), hỗ trợ **hội thoại nhiều giọng** bằng cú pháp `[TênPreset] Lời thoại...` kèm thanh chỉnh **khoảng nghỉ giữa các đoạn / lượt thoại (`0–1000 ms`)**.
+- **Chuẩn hóa văn bản tiếng Việt** (bật/tắt + xem trước): tự đổi số nguyên/thập phân/số âm, ngày tháng, giờ, tiền tệ (`50.000đ`, `50k`, `$100`), `%`, đơn vị (`km`, `kg`, `°C`, `GB`...), từ viết tắt phân biệt hoa/thường (`AI` → `ây ai`, giữ nguyên chữ `"ai"` thường!) + **từ điển viết tắt tùy chỉnh**.
+- **Cắt đoạn (chunking) tối ưu cho tiếng Việt** chạy tuần tự an toàn GPU: có **thanh tiến trình thực (%)**, **nút Hủy** giữa chừng, khắc phục lỗi kéo dài bất thường trên từ ngắn `< 10 byte`.
+- **Trình phát tích hợp** hỗ trợ **Phát / Tạm dừng / Dừng / Thanh tua (seek)**, **Lưu WAV**, **Xuất MP3** (qua FFmpeg).
+- **Tab Lịch sử (`outputs/`)** nghe lại, xuất MP3 hoặc xoá các file đã tạo ngay trong app.
+- **Chọn thiết bị Micro / Loa** (hỗ trợ cả `WASAPI`, `MME`, `DirectSound`, `WDM-KS`, tự chuyển stereo→mono khi thu), **lọc ồn nhẹ (< 80Hz)** cho giọng mẫu, ghi âm tối đa 30s.
+- **Quản lý bộ nhớ** (`Chỉ giữ 1 model` tự bật trên CPU + nút giải phóng RAM/VRAM), **log nối tiếp giới hạn 1 MB**, kiểm tra trạng thái model & **tải model bị thiếu** ngay trong app.
+- **Tự nhận diện chữ giọng mẫu (Whisper):** có nút gọi sẵn và tự kiểm tra tương thích `transformers`/`torch`.
+- Vẫn giữ **giao diện web Gradio (`app_vi.py` / `Chay-App.bat`)** dùng chung lõi `tts_core.py`.
 
 ---
 
@@ -28,16 +29,22 @@
 
 ```text
 F5-TTS-Tieng-Viet-Portable/
-├── app_desktop.py             # Ứng dụng Desktop Windows (CustomTkinter + sounddevice)
+├── app_desktop.py             # Ứng dụng Desktop Windows (CustomTkinter + sounddevice, 3 tab)
 ├── app_vi.py                  # Giao diện web Gradio (dự phòng)
-├── tts_core.py                # Lõi xử lý F5-TTS dùng chung (nạp trễ, an toàn đa luồng)
+├── tts_core.py                # Lõi F5-TTS dùng chung (chunking tiếng Việt, hội thoại, hủy, tiến trình)
+├── text_norm_vi.py            # Chuẩn hóa số, ngày, giờ, tiền tệ, đơn vị & viết tắt tiếng Việt
+├── presets.py                 # Quản lý preset giọng mẫu, cấu hình & từ điển tùy chỉnh
+├── audio_utils.py             # Lọc ồn < 80Hz, xuất MP3, danh sách thiết bị & trình phát có tua
+├── assets/app_icon.ico        # Icon ứng dụng Desktop (đa độ phân giải 16–256px)
+├── launcher_src/Launcher.cs   # Mã nguồn C# tạo launcher F5-TTS-Desktop.exe (~25 KB, không flash CMD)
+├── build_launcher.bat         # Biên dịch F5-TTS-Desktop.exe bằng csc.exe có sẵn trên Windows
 ├── Chay-App-Desktop.bat       # Mở app Desktop ẩn cửa sổ đen CMD (pythonw.exe)
 ├── Chay-App.bat               # Mở giao diện web Gradio tại 127.0.0.1:7860
 ├── download_models.py         # Script tự tải model tiếng Việt & Vocos từ Hugging Face
-├── requirements.txt           # Danh sách thư viện khi cài từ mã nguồn
+├── requirements.txt           # Danh sách thư viện (ghim gradio<6 + transformers<5 cho torch 2.5.x)
 ├── HUONG-DAN-SU-DUNG.txt      # Hướng dẫn nhanh bản offline
 ├── README.md                  # Tài liệu đầy đủ (file này)
-├── .gitignore                 # Loại bỏ model nặng, ffmpeg, python, outputs, audio cá nhân
+├── .gitignore                 # Loại bỏ model nặng, ffmpeg, python, outputs, presets, audio, .exe
 ├── bin/                       # (Không lên Git) ffmpeg.exe, ffprobe.exe
 ├── python/                    # (Không lên Git) Python 3.10 portable + thư viện
 ├── cache/                     # (Tự tạo) Cache Hugging Face cục bộ
@@ -70,7 +77,7 @@ F5-TTS-Tieng-Viet-Portable/
 
 1. Copy toàn bộ thư mục `F5-TTS-Tieng-Viet-Portable` vào ổ cứng (ví dụ `D:\F5-TTS-Tieng-Viet-Portable`). Không nên chạy trực tiếp trên USB chậm.
 2. Đảm bảo đã có `bin/ffmpeg.exe`, `bin/ffprobe.exe`, `python/`, `models/vi_voice/` và `models/vocos/`.
-3. Bấm đúp **`Chay-App-Desktop.bat`** để mở cửa sổ **ứng dụng Desktop** (không cần trình duyệt, không giữ cửa sổ đen CMD; model tự nạp ở nền). Log lỗi (nếu có) được ghi tại `cache/desktop.log`.
+3. Bấm đúp **`F5-TTS-Desktop.exe`** (launcher có icon riêng, ghim được lên Taskbar, không nháy CMD; tự biên dịch lại được bằng `build_launcher.bat`) hoặc **`Chay-App-Desktop.bat`**. Log phiên chạy ghi nối tiếp (tối đa 1 MB) tại `cache/desktop.log`.
 4. *(Tùy chọn)* Nếu muốn dùng giao diện web Gradio như cũ, bấm đúp **`Chay-App.bat`** → trình duyệt mở tại `http://127.0.0.1:7860`.
 
 ### Cách 2: Cài đặt từ mã nguồn (clone từ GitHub)
@@ -99,7 +106,7 @@ F5-TTS-Tieng-Viet-Portable/
    pip install -r requirements.txt
    ```
 
-   > **Quan trọng:** `requirements.txt` ghim `transformers>=4.40,<5` để tương thích với PyTorch 2.5.x (tránh cảnh báo/lỗi `transformers 5.x` yêu cầu PyTorch ≥ 2.6).
+   > **Quan trọng:** `requirements.txt` ghim `transformers>=4.40,<5` cùng `gradio>=5.0,<6` và `huggingface_hub>=0.25,<1.0` để tương thích sạch với PyTorch 2.5.x (tránh xung đột `huggingface-hub` giữa `gradio 6` và `transformers 4.x`, cũng như tránh lỗi `transformers 5.x` yêu cầu PyTorch ≥ 2.6).
 
 5. **Cài FFmpeg** (cần để đọc `.mp3`, `.m4a` và thu âm micro trên trình duyệt):
 

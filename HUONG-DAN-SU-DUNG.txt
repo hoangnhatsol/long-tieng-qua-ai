@@ -10,10 +10,14 @@
    - KHÔNG cần cài Python, KHÔNG cần cài FFmpeg, KHÔNG cần mạng!
 
 2. CÁCH CHẠY
-   - Bấm đúp file: Chay-App-Desktop.bat (khuyên dùng - mở cửa sổ ứng dụng
-     riêng, KHÔNG cần trình duyệt, không giữ cửa sổ đen CMD).
+   - Bấm đúp file: F5-TTS-Desktop.exe (khuyên dùng - launcher có icon riêng,
+     KHÔNG cần trình duyệt, KHÔNG hiện cửa sổ đen CMD, ghim được lên Taskbar).
+     Hoặc bấm đúp Chay-App-Desktop.bat.
      Model tự nạp ở nền; khi hiện "Sẵn sàng!" là dùng được.
-     (Log lỗi nếu có nằm tại cache\desktop.log.)
+     (Log phiên chạy nằm tại cache\desktop.log.)
+   - Tính năng mới: lưu Preset giọng mẫu, hội thoại nhiều giọng [TênPreset],
+     tự chuẩn hóa số/ngày/viết tắt (AI, TP.HCM...), lọc ồn nhẹ giọng mẫu,
+     chọn Micro/Loa, lịch sử outputs/, xuất MP3, thanh tua & nút Hủy.
    - Hoặc bấm đúp file: Chay-App.bat (nếu muốn dùng giao diện web Gradio
      tại http://127.0.0.1:7860).
 

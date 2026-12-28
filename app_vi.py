@@ -30,6 +30,9 @@ def synthesize(
     gen_text: str,
     speed: float,
     nfe_step: int,
+    pause_ms: int,
+    normalize_text: bool,
+    denoise_ref: bool,
     remove_silence: bool,
 ):
     try:
@@ -40,6 +43,9 @@ def synthesize(
             gen_text=gen_text,
             speed=speed,
             nfe_step=nfe_step,
+            pause_ms=pause_ms,
+            normalize_text=normalize_text,
+            denoise_ref=denoise_ref,
             remove_silence=remove_silence,
         )
         return str(out_path), status_msg
@@ -87,16 +93,23 @@ with gr.Blocks(title="F5-TTS Tiếng Việt — Nhân bản giọng nói AI") as
                     step=4,
                     label="Độ mượt (NFE Steps - 32 là chuẩn)",
                 )
-            remove_silence_chk = gr.Checkbox(
-                value=False,
-                label="Tự động cắt bớt khoảng lặng dài",
+            pause_slider = gr.Slider(
+                minimum=0,
+                maximum=1000,
+                value=250,
+                step=50,
+                label="Nghỉ giữa các đoạn / câu (ms)",
             )
+            with gr.Row():
+                normalize_chk = gr.Checkbox(value=True, label="Tự chuẩn hóa số & viết tắt")
+                denoise_chk = gr.Checkbox(value=False, label="Lọc ồn nhẹ giọng mẫu")
+                remove_silence_chk = gr.Checkbox(value=False, label="Cắt khoảng lặng dài")
 
         with gr.Column(scale=1):
             gen_text_input = gr.Textbox(
-                label="3. Kịch bản tiếng Việt cần AI đọc (nên viết chữ cho số, ví dụ: 'tháng chín' thay vì 'tháng 9')",
+                label="3. Kịch bản tiếng Việt cần AI đọc (hỗ trợ [TênPreset] đầu dòng)",
                 placeholder="Nhập đoạn văn bản tiếng Việt bạn muốn AI đọc...",
-                lines=8,
+                lines=9,
             )
             run_btn = gr.Button("🔊 Tạo giọng nói", variant="primary")
             audio_output = gr.Audio(label="Kết quả giọng nói AI", type="filepath")
@@ -111,6 +124,9 @@ with gr.Blocks(title="F5-TTS Tiếng Việt — Nhân bản giọng nói AI") as
             gen_text_input,
             speed_slider,
             nfe_slider,
+            pause_slider,
+            normalize_chk,
+            denoise_chk,
             remove_silence_chk,
         ],
         outputs=[audio_output, status_box],
