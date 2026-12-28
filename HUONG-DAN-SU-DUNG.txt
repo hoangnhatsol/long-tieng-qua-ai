@@ -10,10 +10,12 @@
    - KHÔNG cần cài Python, KHÔNG cần cài FFmpeg, KHÔNG cần mạng!
 
 2. CÁCH CHẠY
-   - Bấm đúp file: Chay-App.bat
-   - Chờ 10-20 giây để nạp model. Trình duyệt sẽ tự động mở địa chỉ:
-     http://127.0.0.1:7860 (nếu cổng 7860 bận sẽ tự chuyển sang cổng trống khác).
-   - Giữ cửa sổ đen (CMD) mở trong suốt quá trình sử dụng.
+   - Bấm đúp file: Chay-App-Desktop.bat (khuyên dùng - mở cửa sổ ứng dụng
+     riêng, KHÔNG cần trình duyệt, không giữ cửa sổ đen CMD).
+     Model tự nạp ở nền; khi hiện "Sẵn sàng!" là dùng được.
+     (Log lỗi nếu có nằm tại cache\desktop.log.)
+   - Hoặc bấm đúp file: Chay-App.bat (nếu muốn dùng giao diện web Gradio
+     tại http://127.0.0.1:7860).
 
 3. CÁCH TẠO GIỌNG AI CHUẨN NHẤT
    - Bước 1 (Giọng mẫu): Tải lên file .wav/.mp3 hoặc bấm biểu tượng micro

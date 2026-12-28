@@ -6,6 +6,8 @@
 # Cuối cùng cài file này để ghim các phiên bản tương thích:
 
 gradio>=4.0,<7
+customtkinter>=5.2
+sounddevice>=0.4.6
 huggingface_hub>=0.25
 numpy<=1.26.4
 pydub>=0.25.1

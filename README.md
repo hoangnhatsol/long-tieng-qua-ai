@@ -1,10 +1,10 @@
 # F5-TTS Tiếng Việt — Ứng dụng AI Lồng tiếng & Nhân bản Giọng nói
 
-Ứng dụng giao diện web (Gradio) cho phép **nhân bản giọng nói tiếng Việt** và **lồng tiếng từ văn bản** chỉ bằng một đoạn ghi âm giọng mẫu dài **5–10 giây**, sử dụng mô hình **F5-TTS Tiếng Việt (ViVoice 6000h / 1000h)**.
+Ứng dụng **nhân bản giọng nói tiếng Việt** và **lồng tiếng từ văn bản** chỉ bằng một đoạn ghi âm giọng mẫu dài **5–10 giây**, sử dụng mô hình **F5-TTS Tiếng Việt (ViVoice 6000h / 1000h)**.
 
-Ứng dụng hỗ trợ **2 cách chạy**:
-- **Bản Portable Offline (Windows)**: không cần cài Python, không cần cài FFmpeg, không cần mạng sau khi đã có thư mục `models/`, `bin/` và `python/`.
-- **Cài đặt từ mã nguồn**: chạy bằng Python 3.10 + môi trường ảo (`.venv`) + card đồ họa NVIDIA (hoặc CPU).
+Ứng dụng có **2 giao diện dùng chung lõi xử lý (`tts_core.py`)**:
+- **Ứng dụng Desktop Windows (`app_desktop.py` — Khuyên dùng):** cửa sổ native bằng `CustomTkinter` + `sounddevice`, **không cần trình duyệt**, mở lên tức thì (nạp model ở luồng nền), thu âm/nghe lại trực tiếp, ẩn cửa sổ đen CMD khi chạy bằng `Chay-App-Desktop.bat`.
+- **Giao diện Web Gradio (`app_vi.py` — Dự phòng):** chạy cục bộ tại `http://127.0.0.1:7860` qua `Chay-App.bat`.
 
 > **Lưu ý về GitHub:** Vì giới hạn **100 MB/file** của GitHub, các file model nặng (`model_last_6000h.pt`, `model_last.pt` ~1.35 GB/file), vocoder (`pytorch_model.bin` ~54 MB), FFmpeg (`ffmpeg.exe`, `ffprobe.exe` ~231 MB/file), môi trường Python (`python/`, `.venv/`), file đầu ra (`outputs/`) và file ghi âm giọng mẫu cá nhân **không được đẩy lên GitHub**. Bạn có thể tải lại model nhanh bằng script `download_models.py` đi kèm.
 
@@ -28,8 +28,11 @@
 
 ```text
 F5-TTS-Tieng-Viet-Portable/
-├── app_vi.py                  # Giao diện web Gradio & xử lý tổng hợp giọng nói
-├── Chay-App.bat               # Khởi chạy nhanh bản Portable Offline (Windows)
+├── app_desktop.py             # Ứng dụng Desktop Windows (CustomTkinter + sounddevice)
+├── app_vi.py                  # Giao diện web Gradio (dự phòng)
+├── tts_core.py                # Lõi xử lý F5-TTS dùng chung (nạp trễ, an toàn đa luồng)
+├── Chay-App-Desktop.bat       # Mở app Desktop ẩn cửa sổ đen CMD (pythonw.exe)
+├── Chay-App.bat               # Mở giao diện web Gradio tại 127.0.0.1:7860
 ├── download_models.py         # Script tự tải model tiếng Việt & Vocos từ Hugging Face
 ├── requirements.txt           # Danh sách thư viện khi cài từ mã nguồn
 ├── HUONG-DAN-SU-DUNG.txt      # Hướng dẫn nhanh bản offline
@@ -67,9 +70,8 @@ F5-TTS-Tieng-Viet-Portable/
 
 1. Copy toàn bộ thư mục `F5-TTS-Tieng-Viet-Portable` vào ổ cứng (ví dụ `D:\F5-TTS-Tieng-Viet-Portable`). Không nên chạy trực tiếp trên USB chậm.
 2. Đảm bảo đã có `bin/ffmpeg.exe`, `bin/ffprobe.exe`, `python/`, `models/vi_voice/` và `models/vocos/`.
-3. Bấm đúp **`Chay-App.bat`**.
-4. Chờ 10–20 giây để nạp model. Trình duyệt sẽ tự mở địa chỉ `http://127.0.0.1:7860`.
-5. Giữ cửa sổ dòng lệnh (CMD) mở trong suốt quá trình sử dụng; đóng cửa sổ để tắt ứng dụng.
+3. Bấm đúp **`Chay-App-Desktop.bat`** để mở cửa sổ **ứng dụng Desktop** (không cần trình duyệt, không giữ cửa sổ đen CMD; model tự nạp ở nền). Log lỗi (nếu có) được ghi tại `cache/desktop.log`.
+4. *(Tùy chọn)* Nếu muốn dùng giao diện web Gradio như cũ, bấm đúp **`Chay-App.bat`** → trình duyệt mở tại `http://127.0.0.1:7860`.
 
 ### Cách 2: Cài đặt từ mã nguồn (clone từ GitHub)
 
@@ -123,6 +125,10 @@ F5-TTS-Tieng-Viet-Portable/
 7. **Chạy ứng dụng:**
 
    ```powershell
+   # Chạy app Desktop (khuyên dùng, không cần trình duyệt)
+   python app_desktop.py
+
+   # Hoặc chạy giao diện web Gradio
    python app_vi.py
    ```
 
@@ -165,6 +171,7 @@ F5-TTS-Tieng-Viet-Portable/
 
 Trong quá trình rà soát trước khi đưa lên GitHub, các lỗi sau đã được phát hiện và sửa:
 
+- Thêm giao diện **Desktop native (`app_desktop.py` + `Chay-App-Desktop.bat`)** dùng `CustomTkinter` + `sounddevice`, tách lõi xử lý dùng chung vào **`tts_core.py`** để nạp model ở luồng nền, không cần trình duyệt và chuyển hướng `stdout`/`stderr` an toàn khi chạy `pythonw.exe`.
 - Sửa lỗi **ghi đè file rỗng (`0.0s`)** khi bật tùy chọn cắt khoảng lặng trên audio âm lượng thấp.
 - Sửa lỗi **rò rỉ file tạm `tmp*.wav`** sinh ra sau mỗi lần gọi `preprocess_ref_audio_text()`.
 - Thêm kiểm tra **giọng mẫu bị im lặng / quá ngắn (< 0.3 giây)** sau khi lọc khoảng lặng.
