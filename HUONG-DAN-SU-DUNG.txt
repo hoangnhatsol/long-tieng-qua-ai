@@ -3,8 +3,8 @@
 ==============================================================
 
 1. CÁCH CÀI ĐẶT TRÊN MÁY MỚI
-   - Copy nguyên thư mục "F5-TTS-Tieng-Viet-Portable" từ USB vào ổ đĩa
-     máy tính (ví dụ D:\F5-TTS-Tieng-Viet-Portable hoặc C:\...).
+   - Copy nguyên thư mục "thu âm và lồng tiếng" từ USB vào ổ đĩa
+     máy tính (ví dụ D:\thu âm và lồng tiếng hoặc C:\...).
    - Khuyên copy ra ổ cứng máy tính trước khi chạy để mở nhanh hơn
      chạy trực tiếp trên USB.
    - KHÔNG cần cài Python, KHÔNG cần cài FFmpeg, KHÔNG cần mạng!

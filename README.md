@@ -28,7 +28,7 @@
 ## Cấu trúc thư mục
 
 ```text
-F5-TTS-Tieng-Viet-Portable/
+thu âm và lồng tiếng/
 ├── app_desktop.py             # Ứng dụng Desktop Windows (CustomTkinter + sounddevice, 3 tab)
 ├── app_vi.py                  # Giao diện web Gradio (dự phòng)
 ├── tts_core.py                # Lõi F5-TTS dùng chung (chunking tiếng Việt, hội thoại, hủy, tiến trình)
@@ -75,7 +75,7 @@ F5-TTS-Tieng-Viet-Portable/
 
 ### Cách 1: Chạy bản Portable Offline (nếu bạn có đầy đủ gói Portable)
 
-1. Copy toàn bộ thư mục `F5-TTS-Tieng-Viet-Portable` vào ổ cứng (ví dụ `D:\F5-TTS-Tieng-Viet-Portable`). Không nên chạy trực tiếp trên USB chậm.
+1. Copy toàn bộ thư mục `thu âm và lồng tiếng` vào ổ cứng (ví dụ `D:\thu âm và lồng tiếng`). Không nên chạy trực tiếp trên USB chậm.
 2. Đảm bảo đã có `bin/ffmpeg.exe`, `bin/ffprobe.exe`, `python/`, `models/vi_voice/` và `models/vocos/`.
 3. Bấm đúp **`Thu âm và lồng tiếng AI.exe`** (launcher có icon riêng, ghim được lên Taskbar, không nháy CMD; tự biên dịch lại được bằng `build_launcher.bat`) hoặc **`Chay-App-Desktop.bat`**. Log phiên chạy ghi nối tiếp (tối đa 1 MB) tại `cache/desktop.log`.
 4. *(Tùy chọn)* Nếu muốn dùng giao diện web Gradio như cũ, bấm đúp **`Chay-App.bat`** → trình duyệt mở tại `http://127.0.0.1:7860`.
