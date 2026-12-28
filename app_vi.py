@@ -53,9 +53,9 @@ def synthesize(
         raise gr.Error(str(exc)) from exc
 
 
-with gr.Blocks(title="F5-TTS Tiếng Việt — Nhân bản giọng nói AI") as demo:
+with gr.Blocks(title="Thu âm và lồng tiếng AI") as demo:
     gr.Markdown(
-        f"# 🎙️ F5-TTS Tiếng Việt (Giao diện Web)\n"
+        f"# 🎙️ Thu âm và lồng tiếng AI\n"
         f"**Thiết bị đang chạy:** `{DEVICE_LABEL}`\n\n"
         "Tải lên hoặc thu âm **1 đoạn giọng mẫu rõ tiếng dài 5–10 giây**, nhập chính xác chữ của đoạn mẫu đó vào ô số 2, "
         "rồi dán kịch bản tiếng Việt cần đọc vào ô số 3."

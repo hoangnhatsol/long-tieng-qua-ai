@@ -1,6 +1,6 @@
 @echo off
 chcp 65001 >nul
-title F5-TTS Tieng Viet Desktop
+title Thu am va long tieng AI
 setlocal
 
 set "APP_DIR=%~dp0"

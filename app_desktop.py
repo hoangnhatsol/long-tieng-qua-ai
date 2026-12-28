@@ -96,7 +96,7 @@ class F5TTSDesktopApp(ctk.CTk):
         self._input_devices: list[dict] = []
         self._output_devices: list[dict] = []
 
-        self.title("F5-TTS Tiếng Việt — Lồng tiếng AI")
+        self.title("Thu âm và lồng tiếng AI")
         self.minsize(940, 660)
         icon_path = ROOT_DIR / "assets" / "app_icon.ico"
         if icon_path.is_file():
@@ -136,7 +136,7 @@ class F5TTSDesktopApp(ctk.CTk):
 
         ctk.CTkLabel(
             header,
-            text="F5-TTS Tiếng Việt — Lồng tiếng AI",
+            text="Thu âm và lồng tiếng AI",
             font=ctk.CTkFont(size=22, weight="bold"),
         ).grid(row=0, column=0, sticky="w")
 

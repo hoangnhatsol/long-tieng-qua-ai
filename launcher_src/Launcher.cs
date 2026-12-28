@@ -1,7 +1,12 @@
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Reflection;
 using System.Windows.Forms;
+
+[assembly: AssemblyTitle("Thu âm và lồng tiếng AI")]
+[assembly: AssemblyProduct("Thu âm và lồng tiếng AI")]
+[assembly: AssemblyDescription("Thu âm và lồng tiếng AI")]
 
 namespace F5TTSLauncher
 {
@@ -18,7 +23,7 @@ namespace F5TTSLauncher
             {
                 MessageBox.Show(
                     "Không tìm thấy python\\pythonw.exe tại:\n" + pythonw,
-                    "F5-TTS Tiếng Việt",
+                    "Thu âm và lồng tiếng AI",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error
                 );
@@ -28,7 +33,7 @@ namespace F5TTSLauncher
             {
                 MessageBox.Show(
                     "Không tìm thấy app_desktop.py tại:\n" + script,
-                    "F5-TTS Tiếng Việt",
+                    "Thu âm và lồng tiếng AI",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error
                 );
@@ -61,7 +66,7 @@ namespace F5TTSLauncher
             {
                 MessageBox.Show(
                     "Không khởi chạy được ứng dụng:\n" + ex.Message,
-                    "F5-TTS Tiếng Việt",
+                    "Thu âm và lồng tiếng AI",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Error
                 );

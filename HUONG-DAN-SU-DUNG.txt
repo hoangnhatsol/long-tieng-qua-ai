@@ -1,5 +1,5 @@
 ==============================================================
-  HƯỚNG DẪN SỬ DỤNG F5-TTS TIẾNG VIỆT (BẢN PORTABLE OFFLINE)
+  HƯỚNG DẪN SỬ DỤNG THU ÂM VÀ LỒNG TIẾNG AI (PORTABLE OFFLINE)
 ==============================================================
 
 1. CÁCH CÀI ĐẶT TRÊN MÁY MỚI
@@ -10,7 +10,7 @@
    - KHÔNG cần cài Python, KHÔNG cần cài FFmpeg, KHÔNG cần mạng!
 
 2. CÁCH CHẠY
-   - Bấm đúp file: F5-TTS-Desktop.exe (khuyên dùng - launcher có icon riêng,
+   - Bấm đúp file: Thu âm và lồng tiếng AI.exe (khuyên dùng - launcher có icon riêng,
      KHÔNG cần trình duyệt, KHÔNG hiện cửa sổ đen CMD, ghim được lên Taskbar).
      Hoặc bấm đúp Chay-App-Desktop.bat.
      Model tự nạp ở nền; khi hiện "Sẵn sàng!" là dùng được.

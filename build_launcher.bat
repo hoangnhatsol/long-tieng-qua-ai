@@ -9,14 +9,16 @@ if not exist "%CSC%" (
     exit /b 1
 )
 
+set "OUT_EXE=%APP_DIR%Thu âm và lồng tiếng AI.exe"
+
 if exist "%APP_DIR%assets\app_icon.ico" (
-    "%CSC%" /nologo /target:winexe /optimize+ /win32icon:"%APP_DIR%assets\app_icon.ico" /out:"%APP_DIR%F5-TTS-Desktop.exe" "%APP_DIR%launcher_src\Launcher.cs"
+    "%CSC%" /nologo /utf8output /codepage:65001 /target:winexe /optimize+ /win32icon:"%APP_DIR%assets\app_icon.ico" /out:"%OUT_EXE%" "%APP_DIR%launcher_src\Launcher.cs"
 ) else (
-    "%CSC%" /nologo /target:winexe /optimize+ /out:"%APP_DIR%F5-TTS-Desktop.exe" "%APP_DIR%launcher_src\Launcher.cs"
+    "%CSC%" /nologo /utf8output /codepage:65001 /target:winexe /optimize+ /out:"%OUT_EXE%" "%APP_DIR%launcher_src\Launcher.cs"
 )
 
 if %errorlevel% equ 0 (
-    echo [OK] Da tao "%APP_DIR%F5-TTS-Desktop.exe"
+    echo [OK] Da tao "%OUT_EXE%"
 ) else (
     echo [LOI] Bien dich launcher that bai!
 )

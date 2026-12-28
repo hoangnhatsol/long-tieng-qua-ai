@@ -1,4 +1,4 @@
-# F5-TTS Tiếng Việt — Ứng dụng AI Lồng tiếng & Nhân bản Giọng nói
+# Thu âm và lồng tiếng AI
 
 Ứng dụng **nhân bản giọng nói tiếng Việt** và **lồng tiếng từ văn bản** chỉ bằng một đoạn ghi âm giọng mẫu dài **5–10 giây**, sử dụng mô hình **F5-TTS Tiếng Việt (ViVoice 6000h / 1000h)**.
 
@@ -12,7 +12,7 @@
 
 ## Tính năng chính
 
-- **Ứng dụng Desktop Windows (`F5-TTS-Desktop.exe` / `Chay-App-Desktop.bat`)** không cần trình duyệt, có icon riêng (`assets/app_icon.ico`), mở lên tức thì và nạp model ở luồng nền.
+- **Ứng dụng Desktop Windows (`Thu âm và lồng tiếng AI.exe` / `Chay-App-Desktop.bat`)** không cần trình duyệt, có icon riêng (`assets/app_icon.ico`), mở lên tức thì và nạp model ở luồng nền.
 - **Lưu & chọn nhanh Preset giọng mẫu** (tự sao chép audio vào `presets/audio/`), hỗ trợ **hội thoại nhiều giọng** bằng cú pháp `[TênPreset] Lời thoại...` kèm thanh chỉnh **khoảng nghỉ giữa các đoạn / lượt thoại (`0–1000 ms`)**.
 - **Chuẩn hóa văn bản tiếng Việt** (bật/tắt + xem trước): tự đổi số nguyên/thập phân/số âm, ngày tháng, giờ, tiền tệ (`50.000đ`, `50k`, `$100`), `%`, đơn vị (`km`, `kg`, `°C`, `GB`...), từ viết tắt phân biệt hoa/thường (`AI` → `ây ai`, giữ nguyên chữ `"ai"` thường!) + **từ điển viết tắt tùy chỉnh**.
 - **Cắt đoạn (chunking) tối ưu cho tiếng Việt** chạy tuần tự an toàn GPU: có **thanh tiến trình thực (%)**, **nút Hủy** giữa chừng, khắc phục lỗi kéo dài bất thường trên từ ngắn `< 10 byte`.
@@ -36,8 +36,8 @@ F5-TTS-Tieng-Viet-Portable/
 ├── presets.py                 # Quản lý preset giọng mẫu, cấu hình & từ điển tùy chỉnh
 ├── audio_utils.py             # Lọc ồn < 80Hz, xuất MP3, danh sách thiết bị & trình phát có tua
 ├── assets/app_icon.ico        # Icon ứng dụng Desktop (đa độ phân giải 16–256px)
-├── launcher_src/Launcher.cs   # Mã nguồn C# tạo launcher F5-TTS-Desktop.exe (~25 KB, không flash CMD)
-├── build_launcher.bat         # Biên dịch F5-TTS-Desktop.exe bằng csc.exe có sẵn trên Windows
+├── launcher_src/Launcher.cs   # Mã nguồn C# tạo launcher "Thu âm và lồng tiếng AI.exe" (~25 KB)
+├── build_launcher.bat         # Biên dịch "Thu âm và lồng tiếng AI.exe" bằng csc.exe trên Windows
 ├── Chay-App-Desktop.bat       # Mở app Desktop ẩn cửa sổ đen CMD (pythonw.exe)
 ├── Chay-App.bat               # Mở giao diện web Gradio tại 127.0.0.1:7860
 ├── download_models.py         # Script tự tải model tiếng Việt & Vocos từ Hugging Face
@@ -77,7 +77,7 @@ F5-TTS-Tieng-Viet-Portable/
 
 1. Copy toàn bộ thư mục `F5-TTS-Tieng-Viet-Portable` vào ổ cứng (ví dụ `D:\F5-TTS-Tieng-Viet-Portable`). Không nên chạy trực tiếp trên USB chậm.
 2. Đảm bảo đã có `bin/ffmpeg.exe`, `bin/ffprobe.exe`, `python/`, `models/vi_voice/` và `models/vocos/`.
-3. Bấm đúp **`F5-TTS-Desktop.exe`** (launcher có icon riêng, ghim được lên Taskbar, không nháy CMD; tự biên dịch lại được bằng `build_launcher.bat`) hoặc **`Chay-App-Desktop.bat`**. Log phiên chạy ghi nối tiếp (tối đa 1 MB) tại `cache/desktop.log`.
+3. Bấm đúp **`Thu âm và lồng tiếng AI.exe`** (launcher có icon riêng, ghim được lên Taskbar, không nháy CMD; tự biên dịch lại được bằng `build_launcher.bat`) hoặc **`Chay-App-Desktop.bat`**. Log phiên chạy ghi nối tiếp (tối đa 1 MB) tại `cache/desktop.log`.
 4. *(Tùy chọn)* Nếu muốn dùng giao diện web Gradio như cũ, bấm đúp **`Chay-App.bat`** → trình duyệt mở tại `http://127.0.0.1:7860`.
 
 ### Cách 2: Cài đặt từ mã nguồn (clone từ GitHub)
